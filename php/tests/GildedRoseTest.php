@@ -20,7 +20,18 @@ public function testAgedBrie(): void
 
         $this->assertSame(1, $items[0]->quality);
         $this->assertSame(1, $items[0]->sellIn);
-
     }
+
+public function testNormalItem(): void
+    {
+        $items = [new Item('Any Normal Item', 10, 20)];
+        $app = new GildedRose($items);
+        $app->updateQuality();
+
+        $this->assertSame(19, $items[0]->quality);
+        $this->assertSame(9, $items[0]->sellIn);
+    }
+
+
 
 }
