@@ -12,6 +12,7 @@ class ItemUpdaterFactory
             ItemNames::SULFURAS => new SulfurasUpdater($item),
             ItemNames::AGED_BRIE => new AgedBrieUpdater($item),
             ItemNames::BACKSTAGE_PASSES => new BackstagePassesUpdater($item),
+            ItemNames::CONJURED => new ConjuredUpdater($item),
             default => new NormalItemUpdater($item),
         };
     }

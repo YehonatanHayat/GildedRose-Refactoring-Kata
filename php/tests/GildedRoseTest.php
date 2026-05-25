@@ -50,4 +50,15 @@ public function testBackstagePasses(): void
         $this->assertSame(21, $items[0]->quality);
         $this->assertSame(14, $items[0]->sellIn);
     }
+
+
+public function testConjuredItem(): void
+    {
+        $items = [new Item(ItemNames::CONJURED, 3, 6)];
+        $app = new GildedRose($items);
+        $app->updateQuality();
+        
+        $this->assertSame(4, $items[0]->quality);
+        $this->assertSame(2, $items[0]->sellIn);
+    }
 }
