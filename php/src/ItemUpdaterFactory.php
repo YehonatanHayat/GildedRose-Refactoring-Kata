@@ -9,9 +9,9 @@ class ItemUpdaterFactory
     public static function create(Item $item): ItemUpdaterInterface
     {
         return match ($item->name) {
-            'Sulfuras, Hand of Ragnaros' => new SulfurasUpdater($item),
-            'Aged Brie' => new AgedBrieUpdater($item),
-            'Backstage passes to a TAFKAL80ETC concert' => new BackstagePassesUpdater($item),
+            ItemNames::SULFURAS => new SulfurasUpdater($item),
+            ItemNames::AGED_BRIE => new AgedBrieUpdater($item),
+            ItemNames::BACKSTAGE_PASSES => new BackstagePassesUpdater($item),
             default => new NormalItemUpdater($item),
         };
     }
