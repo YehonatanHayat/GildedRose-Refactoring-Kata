@@ -33,5 +33,12 @@ public function testNormalItem(): void
     }
 
 
-
+public function testSulfuras(): void
+    {
+        $items = [new Item(ItemNames::SULFURAS, 5, 80)];
+        $app = new GildedRose($items);
+        $app->updateQuality();
+        $this->assertSame(80, $items[0]->quality);
+        $this->assertSame(5, $items[0]->sellIn);
+    }
 }
