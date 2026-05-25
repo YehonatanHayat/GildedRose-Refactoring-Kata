@@ -2,7 +2,9 @@
 
 declare(strict_types=1);
 
-namespace GildedRose;
+namespace GildedRose\Updaters;
+use GildedRose\Item;
+use GildedRose\Contracts\ItemUpdaterInterface;
 
 class BackstagePassesUpdater implements ItemUpdaterInterface
 {

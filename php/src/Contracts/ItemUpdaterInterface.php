@@ -2,7 +2,8 @@
 
 declare(strict_types=1);
 
-namespace GildedRose;
+namespace GildedRose\Contracts;
+use GildedRose\Item;
 
 interface ItemUpdaterInterface
 {

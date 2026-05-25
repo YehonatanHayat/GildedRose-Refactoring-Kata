@@ -2,7 +2,16 @@
 
 declare(strict_types=1);
 
-namespace GildedRose;
+namespace GildedRose\Factories;
+use GildedRose\Item;
+use GildedRose\ItemNames;
+use GildedRose\Contracts\ItemUpdaterInterface;
+use GildedRose\Updaters\AgedBrieUpdater;
+use GildedRose\Updaters\BackstagePassesUpdater;
+use GildedRose\Updaters\ConjuredUpdater;
+use GildedRose\Updaters\NormalItemUpdater;
+use GildedRose\Updaters\SulfurasUpdater;
+
 
 class ItemUpdaterFactory
 {
