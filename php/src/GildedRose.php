@@ -14,33 +14,11 @@ final class GildedRose
     ) {
     }
 
-   public function updateQuality(): void
+    public function updateQuality(): void
     {
-    foreach ($this->items as $item) {
-
-        // Sulfuras
-        if ($item->name == 'Sulfuras, Hand of Ragnaros') {
-                $updater = new SulfurasUpdater($item);
-                $updater->update();
-                continue;
-        }
-
-        // Aged Brie
-        if ($item->name == 'Aged Brie') {
-                $updater = new AgedBrieUpdater($item);
-                $updater->update();
-                continue;
-        }
-
-       // Backstage passes
-        if ($item->name == 'Backstage passes to a TAFKAL80ETC concert') {
-            $updater = new BackstagePassesUpdater($item);
+        foreach ($this->items as $item) {
+            $updater = ItemUpdaterFactory::create($item);
             $updater->update();
-            continue;
         }
-        // Normal item (ברירת המחדל)
-            $updater = new NormalItemUpdater($item);
-            $updater->update();
     }
-}
 }
