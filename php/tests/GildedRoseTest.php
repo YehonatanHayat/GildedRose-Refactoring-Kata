@@ -41,4 +41,13 @@ public function testSulfuras(): void
         $this->assertSame(80, $items[0]->quality);
         $this->assertSame(5, $items[0]->sellIn);
     }
+
+public function testBackstagePasses(): void
+    {
+        $items = [new Item(ItemNames::BACKSTAGE_PASSES, 15, 20)];
+        $app = new GildedRose($items);
+        $app->updateQuality();
+        $this->assertSame(21, $items[0]->quality);
+        $this->assertSame(14, $items[0]->sellIn);
+    }
 }
