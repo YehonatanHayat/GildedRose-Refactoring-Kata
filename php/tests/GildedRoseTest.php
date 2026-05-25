@@ -7,14 +7,20 @@ namespace Tests;
 use GildedRose\GildedRose;
 use GildedRose\Item;
 use PHPUnit\Framework\TestCase;
+use GildedRose\ItemNames;
 
 class GildedRoseTest extends TestCase
 {
-    public function testFoo(): void
+public function testAgedBrie(): void
+
     {
-        $items = [new Item('foo', 0, 0)];
-        $gildedRose = new GildedRose($items);
-        $gildedRose->updateQuality();
-        $this->assertSame('foo', $items[0]->name);
+        $items = [new Item(ItemNames::AGED_BRIE, 2, 0)];
+        $app = new GildedRose($items);
+        $app->updateQuality();
+
+        $this->assertSame(1, $items[0]->quality);
+        $this->assertSame(1, $items[0]->sellIn);
+
     }
+
 }
