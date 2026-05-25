@@ -20,59 +20,27 @@ final class GildedRose
 
         // Sulfuras
         if ($item->name == 'Sulfuras, Hand of Ragnaros') {
-            continue;
+                $updater = new SulfurasUpdater($item);
+                $updater->update();
+                continue;
         }
 
         // Aged Brie
         if ($item->name == 'Aged Brie') {
-
-            if ($item->quality < 50) {
-                $item->quality++;
-            }
-
-            $item->sellIn--;
-
-            if ($item->sellIn < 0 && $item->quality < 50) {
-                $item->quality++;
-            }
-
-            continue;
+                $updater = new AgedBrieUpdater($item);
+                $updater->update();
+                continue;
         }
 
-        // Backstage passes
+       // Backstage passes
         if ($item->name == 'Backstage passes to a TAFKAL80ETC concert') {
-
-            if ($item->quality < 50) {
-                $item->quality++;
-            }
-
-            if ($item->sellIn < 11 && $item->quality < 50) {
-                $item->quality++;
-            }
-
-            if ($item->sellIn < 6 && $item->quality < 50) {
-                $item->quality++;
-            }
-
-            $item->sellIn--;
-
-            if ($item->sellIn < 0) {
-                $item->quality = 0;
-            }
-
+            $updater = new BackstagePassesUpdater($item);
+            $updater->update();
             continue;
         }
-
-        // Normal item
-        if ($item->quality > 0) {
-            $item->quality--;
-        }
-
-        $item->sellIn--;
-
-        if ($item->sellIn < 0 && $item->quality > 0) {
-            $item->quality--;
-        }
+        // Normal item (ברירת המחדל)
+            $updater = new NormalItemUpdater($item);
+            $updater->update();
     }
 }
 }
